@@ -1,5 +1,5 @@
 package template.ui.editor
 
 interface DocumentBuilder {
-    fun build(config: LayoutConfig): ByteArray
+    suspend fun build(config: LayoutConfig): ByteArray
 }

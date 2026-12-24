@@ -1,16 +1,14 @@
 package template.ui.splash
 
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.runDesktopComposeUiTest
+import androidx.compose.ui.test.v2.runComposeUiTest
 import io.github.takahirom.roborazzi.captureRoboImage
 import kotlin.test.Test
 
-@OptIn(ExperimentalTestApi::class)
 internal class SplashScreenJvmTest {
     @Test
     fun loading() =
-        runDesktopComposeUiTest {
+        runComposeUiTest {
             setContent { SplashScreenLoadingPreview() }
             waitForIdle()
             onRoot().captureRoboImage()
@@ -18,7 +16,7 @@ internal class SplashScreenJvmTest {
 
     @Test
     fun success() =
-        runDesktopComposeUiTest {
+        runComposeUiTest {
             setContent { SplashScreenSuccessPreview() }
             waitForIdle()
             onRoot().captureRoboImage()
@@ -26,7 +24,7 @@ internal class SplashScreenJvmTest {
 
     @Test
     fun error() =
-        runDesktopComposeUiTest {
+        runComposeUiTest {
             setContent { SplashScreenErrorPreview() }
             waitForIdle()
             onRoot().captureRoboImage()

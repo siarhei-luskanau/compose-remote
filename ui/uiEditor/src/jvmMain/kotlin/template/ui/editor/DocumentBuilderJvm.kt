@@ -35,7 +35,7 @@ internal class DocumentBuilderJvm : DocumentBuilder {
         }
     }
 
-    override fun build(config: LayoutConfig): ByteArray {
+    override suspend fun build(config: LayoutConfig): ByteArray {
         val width = (400 * density()).toInt()
         val height = (800 * density()).toInt()
 
@@ -114,7 +114,7 @@ internal class DocumentBuilderJvm : DocumentBuilder {
         val bgColor = parseArgb(el.color ?: "#6200EA")
         val textColor = parseArgb(el.textColor ?: "#FFFFFF")
         val borderW = el.borderWidth ?: 0
-        val borderColor = if (el.borderColor != null && borderW > 0) parseArgb(el.borderColor!!) else bgColor
+        val borderColor = if (el.borderColor != null && borderW > 0) parseArgb(el.borderColor) else bgColor
         val shape = RoundedRectShape(dp(radius), dp(radius), dp(radius), dp(radius))
         val actionName = el.actionName ?: el.id.ifEmpty { el.text ?: "button" }
 

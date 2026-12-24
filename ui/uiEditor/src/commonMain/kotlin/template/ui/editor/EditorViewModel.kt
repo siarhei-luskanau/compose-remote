@@ -2,6 +2,7 @@ package template.ui.editor
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -17,6 +18,8 @@ class EditorViewModel(
     val viewState: StateFlow<EditorViewState>
         field = MutableStateFlow(EditorViewState())
 
+    private var buildJob: Job? = null
+
     fun onEvent(event: EditorViewEvent) {
         when (event) {
             is EditorViewEvent.AddElement -> addElement(event.type)
@@ -30,10 +33,12 @@ class EditorViewModel(
     }
 
     private fun buildAndSave() {
-        viewModelScope.launch {
-            val bytes = documentBuilder.build(viewState.value.config)
-            prefService.setDocumentBytes(bytes)
-        }
+        buildJob?.cancel()
+        buildJob =
+            viewModelScope.launch {
+                val bytes = documentBuilder.build(viewState.value.config)
+                prefService.setDocumentBytes(bytes)
+            }
     }
 
     private fun addElement(type: String) {

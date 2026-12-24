@@ -1,6 +1,5 @@
 package template.di
 
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.github.takahirom.roborazzi.RobolectricDeviceQualifiers
@@ -14,7 +13,6 @@ import kotlin.test.Test
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36], qualifiers = RobolectricDeviceQualifiers.SmallPhone)
-@OptIn(ExperimentalTestApi::class)
 internal class KoinAppAndroidTest {
     @Test
     fun preview() =
