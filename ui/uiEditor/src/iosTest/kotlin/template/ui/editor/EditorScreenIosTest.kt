@@ -6,7 +6,7 @@ import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import io.github.takahirom.roborazzi.captureRoboImage
 import kotlin.test.Test
 
-@OptIn(ExperimentalTestApi::class, ExperimentalRoborazziApi::class)
+@OptIn(ExperimentalRoborazziApi::class)
 internal class EditorScreenIosTest {
     @Test
     fun empty() =
