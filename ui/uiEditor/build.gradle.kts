@@ -14,6 +14,7 @@ kotlin {
 
         androidMain.dependencies {
             implementation(libs.androidx.remote.creation)
+            implementation(libs.androidx.remote.creation.compose)
             implementation(libs.androidx.remote.core)
             implementation(libs.androidx.remote.foundation)
         }
@@ -25,6 +26,8 @@ kotlin {
         }
 
         androidHostTest.dependencies {
+            implementation(libs.androidx.remote.player.compose)
+            implementation(libs.androidx.remote.player.core)
             implementation(libs.robolectric)
             implementation(libs.roborazzi)
             implementation(libs.roborazzi.compose)
