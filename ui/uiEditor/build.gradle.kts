@@ -20,6 +20,7 @@ kotlin {
 
         jvmMain.dependencies {
             implementation(libs.androidx.remote.creation)
+            implementation(libs.androidx.remote.creation.compose)
             implementation(libs.androidx.remote.core)
         }
 
